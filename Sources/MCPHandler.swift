@@ -184,6 +184,7 @@ final class MCPHandler {
                 "list": ["type": "string", "description": "Optional target reminder list name."],
                 "due": ["type": "string", "description": "Optional due date (YYYY-MM-DD, YYYY-MM-DD HH:mm, or ISO-8601)."],
                 "notes": ["type": "string", "description": "Optional notes."],
+                "url": ["type": "string", "description": "Optional URL."],
                 "priority": ["type": "string", "enum": ["none", "low", "medium", "high"], "description": "Optional priority."]
             ], required: ["title"]),
             tool("update_reminder", "Update an existing Apple Reminder by ID.", properties: [
@@ -193,6 +194,7 @@ final class MCPHandler {
                 "due": ["type": "string", "description": "New due date."],
                 "clear_due": ["type": "boolean", "description": "Clear due date if true."],
                 "notes": ["type": "string", "description": "New notes."],
+                "url": ["type": "string", "description": "New URL (empty string to clear)."],
                 "priority": ["type": "string", "enum": ["none", "low", "medium", "high"], "description": "New priority."],
                 "completed": ["type": "boolean", "description": "Set completion state."]
             ], required: ["id"]),

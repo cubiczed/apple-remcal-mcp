@@ -389,6 +389,7 @@ final class EventKitStore {
             dict["due"] = formatDate(dueDate, dateOnly: !hasTime)
         }
         if let notes = rem.notes, !notes.isEmpty { dict["notes"] = notes }
+        if let url = rem.url?.absoluteString, !url.isEmpty { dict["url"] = url }
         return dict
     }
 
@@ -477,6 +478,9 @@ final class EventKitStore {
             rem.dueDateComponents = try dueComponents(from: dueRaw)
         }
         if let notes = args["notes"] as? String { rem.notes = notes }
+        if let urlStr = args["url"] as? String, !urlStr.isEmpty {
+            rem.url = URL(string: urlStr)
+        }
         if let p = parsePriority(args["priority"]) { rem.priority = p }
 
         do {
@@ -514,6 +518,9 @@ final class EventKitStore {
             rem.dueDateComponents = try dueComponents(from: dueRaw)
         }
         if let notes = args["notes"] as? String { rem.notes = notes }
+        if let urlStr = args["url"] as? String {
+            rem.url = urlStr.isEmpty ? nil : URL(string: urlStr)
+        }
         if let p = parsePriority(args["priority"]) { rem.priority = p }
         if let completed = args["completed"] as? Bool {
             rem.isCompleted = completed
